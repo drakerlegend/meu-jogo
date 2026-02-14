@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Nosso Jogo 💖</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    margin: 0;
+    overflow: hidden;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    width: 400px;
+    position: relative;
+    z-index: 2;
+    animation: fadeIn 1s ease-in-out;
+}
+
+button {
+    background: #ff4b7d;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e03e6f;
+    transform: scale(1.05);
+}
+
+.option {
+    display: block;
+    margin: 8px 0;
+    padding: 10px;
+    background: #ffe3ec;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.option:hover {
+    background: #ffd1de;
+}
+
+.highlight {
+    color: #ff2e63;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    width: 80%;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.5);
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh);}
+    100% {transform: translateY(-10vh);}
+}
+
+.bloco {
+    position: absolute;
+    padding: 10px 15px;
+    background: #ffe3ec;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.5s;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="quiz">
+
+<h2>Bem-vinda ao seu dia 💖</h2>
+<p>
+Iremos começar com um jogo de algumas perguntas...<br><br>
+Se acertar todas você terá uma recompensa 😏<br><br>
+Você está pronta?
+</p>
+
+<button onclick="startQuiz()">Sim 💖</button>
+
+</div>
+
+<script>
+
+// Corações flutuando
+for(let i=0; i<15; i++){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    heart.innerHTML = "💖";
+    document.body.appendChild(heart);
+}
+
+function startQuiz(){
+    pergunta1();
+}
+
+function pergunta1(){
+    document.getElementById("quiz").innerHTML = `
+        <h3>Pergunta 1:</h3>
+        <p>Quando começamos a conversar? Pode ser mês, dia ou hora</p>
+        <input type="text" id="resposta1">
+        <br>
+        <button onclick="verificar1()">Responder</button>
+    `;
+}
+
+function verificar1(){
+    let resposta = document.getElementById("resposta1").value.toLowerCase().trim();
+    if(resposta === "novembro"){
+        pergunta2();
+    } else {
+        alert("Alice, Alice, te orienta, foi essa aí não");
+    }
+}
+
+function pergunta2(){
+    document.getElementById("quiz").innerHTML = `
+        <h3>Pergunta 2:</h3>
+        <p>O que eu mais amo em <span class="highlight" onclick="desafio3()">você</span>?</p>
+
+        <div class="option" onclick="errado(this)">a - Cheiro</div>
+        <div class="option" onclick="errado(this)">b - Sorriso</div>
+        <div class="option" onclick="errado(this)">c - Olhar</div>
+        <div class="option" onclick="errado(this)">d - Quando recebo cheirinho</div>
+        <div class="option" onclick="errado(this)">e - Seu tamanho</div>
+
+    `;
+}
+
+function errado(elemento){
+    elemento.innerHTML = "❌ Opção incorreta";
+}
+
+function desafio3(){
+    document.getElementById("quiz").innerHTML = `
+        <h3>Desafio 3 🔐</h3>
+        <p>
+        À meia noite (00:00) desde segunda-feira estou colocando códigos pra você.<br><br>
+        Você precisará entrar na nossa conversa e pesquisar por:<br>
+        01, 02, 03, 04, 05, 06 e 07 até descobrir qual está faltando.
+        </p>
+        <button onclick="mostrarCampo()">Clique aqui</button>
+    `;
+}
+
+function mostrarCampo(){
+
+    window.open("https://wa.me/5588992312174", "_blank");
+
+    document.getElementById("quiz").innerHTML = `
+        <h3>Digite qual está faltando:</h3>
+        <input type="text" id="codigo">
+        <br>
+        <button onclick="verificarCodigo()">Confirmar</button>
+    `;
+}
+
+function verificarCodigo(){
+    let resposta = document.getElementById("codigo").value.trim();
+
+    if(resposta === "05"){
+
+        // 🔥 Música toca aqui agora
+        let musica = document.getElementById("musicaFinal");
+        musica.volume = 0.7;
+        musica.play();
+
+        animacaoFinal();
+
+    } else {
+        alert("Hmm... não é esse 😏 tenta novamente.");
+    }
+}
+
+function animacaoFinal(){
+
+    document.getElementById("quiz").innerHTML = `
+        <h2>Organize na ordem correta 💖</h2>
+        <div id="areaJogo" style="position:relative; height:300px;"></div>
+        <div id="fraseFinal" style="margin-top:20px; font-size:22px; font-weight:bold;"></div>
+    `;
+
+    const partes = [
+        {num:1, texto:"QU"},
+        {num:2, texto:"ER"},
+        {num:3, texto:"NA"},
+        {num:4, texto:"MO"},
+        {num:5, texto:"___"},
+        {num:6, texto:"CO"},
+        {num:7, texto:"MIGO?"}
+    ];
+
+    const area = document.getElementById("areaJogo");
+    let ordemAtual = 1;
+    let fraseMontada = "";
+
+    partes.sort(() => Math.random() - 0.5);
+
+    partes.forEach(parte => {
+
+        let div = document.createElement("div");
+        div.className = "bloco";
+        div.innerText = parte.num + " - " + parte.texto;
+
+        div.style.left = Math.random() * 300 + "px";
+        div.style.top = Math.random() * 200 + "px";
+
+        let movimento = setInterval(() => {
+            div.style.left = Math.random() * 300 + "px";
+            div.style.top = Math.random() * 200 + "px";
+        }, 2000);
+
+        div.onclick = function(){
+
+            if(parte.num === ordemAtual){
+
+                clearInterval(movimento);
+
+                fraseMontada += parte.texto + " ";
+                document.getElementById("fraseFinal").innerText = fraseMontada;
+
+                div.style.transition = "0.5s";
+                div.style.opacity = "0";
+                div.style.transform = "scale(0.5)";
+
+                setTimeout(() => {
+                    div.remove();
+                }, 500);
+
+                ordemAtual++;
+
+                if(ordemAtual > 7){
+                    setTimeout(() => {
+                        document.getElementById("quiz").innerHTML = `
+                            <h2 style="font-size:28px;">QUER NAMORAR COMIGO? 💍💖</h2>
+                            <button onclick="alert('Agora você não pode dizer não 😌💖')">Sim 💖</button>
+                        `;
+                    }, 1000);
+                }
+
+            } else {
+                alert("Não é essa ainda 😏");
+            }
+        };
+
+        area.appendChild(div);
+    });
+}
+
+</script>
+
+<audio id="musicaFinal" src="perina.mp3"></audio>
+
+</body>
+</html>
